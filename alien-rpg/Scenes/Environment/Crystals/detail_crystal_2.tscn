@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dt1rttb5p1xqd" path="res://Assets/Environment/Crystals/detail-crystal.glb" id="1_3uf4q"]
 [ext_resource type="Script" uid="uid://ckqacmcg4kawi" path="res://Scripts/Environment/detail_crystal_2.gd" id="2_b5cx7"]
+[ext_resource type="Resource" uid="uid://byhttthwslo1x" path="res://Resources/Items/alien_crystal.tres" id="3_0gbm2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7ons"]
 albedo_color = Color(0.2627451, 0.7882353, 0.8627451, 1)
@@ -16,6 +17,7 @@ radius = 0.25
 
 [node name="detail-crystal2" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
 script = ExtResource("2_b5cx7")
+item_data = ExtResource("3_0gbm2")
 
 [node name="detail-crystal" parent="." index="0" unique_id=335014871]
 surface_material_override/0 = SubResource("StandardMaterial3D_t7ons")
