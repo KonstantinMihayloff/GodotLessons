@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dow75yohyq5p3"]
+
+[ext_resource type="PackedScene" uid="uid://dt1rttb5p1xqd" path="res://Assets/Environment/Crystals/detail-crystal.glb" id="1_3uf4q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7ons"]
+albedo_color = Color(0.2627451, 0.7882353, 0.8627451, 1)
+metallic = 0.25
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.2627451, 0.7882353, 0.8627451, 1)
+emission_energy_multiplier = 4.25
+
+[node name="detail-crystal2" unique_id=231674831 instance=ExtResource("1_3uf4q")]
+
+[node name="detail-crystal" parent="." index="0" unique_id=335014871]
+surface_material_override/0 = SubResource("StandardMaterial3D_t7ons")

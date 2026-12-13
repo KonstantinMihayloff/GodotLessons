@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dxvynwou6pyrp"]
+
+[ext_resource type="PackedScene" uid="uid://dkxgnmlnolbgj" path="res://Assets/Environment/Rocks/stone_tallA.glb" id="1_1uljl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jufhv"]
+albedo_color = Color(0.22352941, 0.56078434, 0.64705884, 1)
+metallic = 0.33
+normal_scale = 1.18
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1uljl"]
+radius = 0.44970703
+height = 1.2700195
+
+[node name="stone_tallA2" unique_id=206771243 instance=ExtResource("1_1uljl")]
+
+[node name="stone_tallA" parent="." index="0" unique_id=2081984486]
+material_override = SubResource("StandardMaterial3D_jufhv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=712653650]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=2091166526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36499023, 0)
+shape = SubResource("CapsuleShape3D_1uljl")

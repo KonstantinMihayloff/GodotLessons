@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ua1s582hjnq3"]
+
+[ext_resource type="PackedScene" uid="uid://dxvynwou6pyrp" path="res://Scenes/Environment/Rocks/stone_tall_a_2.tscn" id="1_0ml0o"]
+[ext_resource type="PackedScene" uid="uid://b32qlio8wkq72" path="res://Scenes/Environment/Rocks/stone_tall_b_2.tscn" id="2_jufhv"]
+[ext_resource type="PackedScene" uid="uid://dow75yohyq5p3" path="res://Scenes/Environment/Crystals/detail_crystal_2.tscn" id="3_63l3x"]
+[ext_resource type="PackedScene" uid="uid://d4f1rirl7eh5f" path="res://Scenes/Environment/Vegetation/tree_palm_2.tscn" id="3_t7ons"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xu7jh"]
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tr5us"]
+albedo_color = Color(0.22352941, 0.47843137, 0.5921569, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tvqb4"]
+size = Vector3(20, 0.2, 20)
+
+[node name="Environment" type="Node3D" unique_id=1072288755]
+
+[node name="Ground" type="Node3D" parent="." unique_id=773011154]
+
+[node name="Visual" type="MeshInstance3D" parent="Ground" unique_id=1363277955]
+transform = Transform3D(0.9989248, 0, 0, 0, 0.9989248, 0, 0, 0, 0.9989248, -0.2048378, -0.38199544, 0.09567046)
+mesh = SubResource("PlaneMesh_xu7jh")
+surface_material_override/0 = SubResource("StandardMaterial3D_tr5us")
+
+[node name="Physics" type="StaticBody3D" parent="Ground" unique_id=2121143423]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/Physics" unique_id=106000431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_tvqb4")
+
+[node name="Rocks" type="Node3D" parent="." unique_id=1068776651]
+
+[node name="stone_tallA_small" parent="Rocks" unique_id=206771243 instance=ExtResource("1_0ml0o")]
+transform = Transform3D(0.9622884, 0, 0.27203137, 0, 1, 0, -0.27203137, 0, 0.9622884, -8.144693, -0.3239497, -5.416256)
+
+[node name="stone_tallB_huge" parent="Rocks" unique_id=1884249437 instance=ExtResource("2_jufhv")]
+transform = Transform3D(1.5769144, 0, 3.6760497, 0, 4, 0, -3.6760497, 0, 1.5769144, -8.28337, -0.1554774, -7.726438)
+
+[node name="stone_tallB3" parent="Rocks" unique_id=1747753830 instance=ExtResource("2_jufhv")]
+transform = Transform3D(-0.7353158, 0, 1.3074061, 0, 1.5, 0, -1.3074061, 0, -0.7353158, -6.2383685, -0.35845113, -7.0730515)
+
+[node name="stone_tallB2" parent="Rocks" unique_id=1785678670 instance=ExtResource("2_jufhv")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="Vegetation" type="Node3D" parent="." unique_id=1756282408]
+
+[node name="tree_palm2" parent="Vegetation" unique_id=1865599964 instance=ExtResource("3_t7ons")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9785166, -0.39886284, -6.425257)
+
+[node name="Structures" type="Node3D" parent="." unique_id=384834076]
+
+[node name="Crystals" type="Node3D" parent="." unique_id=1964995671]
+
+[node name="detail-crystal2" parent="Crystals" unique_id=231674831 instance=ExtResource("3_63l3x")]
+transform = Transform3D(0.25590116, 0, -0.4295517, -0.20385678, 0.4401061, -0.121445656, 0.37809664, 0.23729022, 0.22524732, -7.480659, 0.28316116, -6.316784)
+
+[node name="detail-crystal3" parent="Crystals" unique_id=1611418141 instance=ExtResource("3_63l3x")]
+transform = Transform3D(0.49074435, 0.32391444, 0.11937089, -0.18219955, 0.41925728, -0.38862145, -0.29321203, 0.28160745, 0.44127536, -7.411376, 0.35400808, -6.43719)

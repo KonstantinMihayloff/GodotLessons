@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b32qlio8wkq72"]
+
+[ext_resource type="PackedScene" uid="uid://crdb8ay11odn7" path="res://Assets/Environment/Rocks/stone_tallB.glb" id="1_meqgp"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_yupij"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_t7ons"]
+transparency = 1
+albedo_color = Color(0.14117648, 0.35686275, 0.47058824, 1)
+bent_normal_texture = SubResource("ImageTexture_yupij")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8abmh"]
+radius = 0.3828125
+height = 1.1889648
+
+[node name="stone_tallB2" unique_id=1884249437 instance=ExtResource("1_meqgp")]
+
+[node name="stone_tallB" parent="." index="0" unique_id=1956158807]
+material_override = SubResource("ORMMaterial3D_t7ons")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=977246897]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=282327888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3034668, 0)
+shape = SubResource("CapsuleShape3D_8abmh")

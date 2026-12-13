@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://djovy45iovcsa"]
+
+[ext_resource type="PackedScene" uid="uid://vf3m7l60ynkc" path="res://Scenes/Player/player.tscn" id="1_t1gg8"]
+[ext_resource type="Script" uid="uid://jxk5isxah0ur" path="res://Scripts/Components/health_component.gd" id="2_l1hd3"]
+[ext_resource type="Script" uid="uid://b3sxxebmdbg68" path="res://Scripts/World/CameraRig.gd" id="2_yp2ti"]
+[ext_resource type="PackedScene" uid="uid://ua1s582hjnq3" path="res://Scenes/Environment/Environment.tscn" id="3_3rhlx"]
+[ext_resource type="Script" uid="uid://m7byoa1yp4wp" path="res://Scripts/World/interaction_zone.gd" id="4_vadfg"]
+
+[sub_resource type="Environment" id="Environment_xu7jh"]
+background_mode = 1
+background_color = Color(0.24705882, 0.5254902, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3rhlx"]
+radius = 3.0
+
+[node name="World" type="Node3D" unique_id=1926889280]
+transform = Transform3D(0.9984968, -0.052366257, 0.016185706, 0.052746862, 0.9983181, -0.024057388, -0.014898685, 0.02487497, 0.99957955, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=20205226]
+transform = Transform3D(0.8660254, 0.3535534, -0.35355335, 0, 0.7071068, 0.7071067, 0.5, -0.61237246, 0.61237234, 0, 10, 0)
+
+[node name="Player" parent="." unique_id=1619650699 node_paths=PackedStringArray("camera") instance=ExtResource("1_t1gg8")]
+camera = NodePath("../CameraRig/Camera3D")
+
+[node name="HealthComponent" type="Node" parent="Player" unique_id=1116527993]
+script = ExtResource("2_l1hd3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=700563618]
+environment = SubResource("Environment_xu7jh")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1645266606 node_paths=PackedStringArray("target")]
+script = ExtResource("2_yp2ti")
+target = NodePath("../Player")
+follow_speed = 15.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=315308159]
+transform = Transform3D(0.70710677, -0.40557984, 0.579228, -1.8626451e-09, 0.8191521, 0.5735765, -0.70710677, -0.4055798, 0.57922786, 10, 10, 9.999999)
+projection = 1
+current = true
+size = 11.0
+
+[node name="ObstacleRay" type="RayCast3D" parent="CameraRig" unique_id=1255463631]
+
+[node name="Environment" parent="." unique_id=1072288755 instance=ExtResource("3_3rhlx")]
+transform = Transform3D(1, -1.36788e-09, -9.313226e-10, 2.4447218e-09, 1, -1.8626451e-09, -9.313226e-10, -3.7252903e-09, 0.99999994, 0, 0, 0)
+
+[node name="InteractionZone" type="Area3D" parent="." unique_id=313143860]
+transform = Transform3D(1, -1.36788e-09, -9.313226e-10, 2.4447218e-09, 1, -1.8626451e-09, -9.313226e-10, -3.7252903e-09, 0.99999994, 5.2506733, -0.2753721, 0.085113786)
+script = ExtResource("4_vadfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionZone" unique_id=1110207080]
+shape = SubResource("SphereShape3D_3rhlx")
+
+[connection signal="died" from="Player/HealthComponent" to="Player" method="_on_health_component_died"]
+[connection signal="body_entered" from="InteractionZone" to="Player" method="_on_interaction_zone_body_entered"]
+[connection signal="body_exited" from="InteractionZone" to="Player" method="_on_interaction_zone_body_exited"]
