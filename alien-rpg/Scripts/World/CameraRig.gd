@@ -27,6 +27,9 @@ func _physics_process(_delta: float) -> void:
 
 	obstacle_ray.force_raycast_update()
 	
+	manageObstacles()
+
+func manageObstacles():
 	var new_obstacle: Node3D = null
 
 	if obstacle_ray.is_colliding():
@@ -34,7 +37,11 @@ func _physics_process(_delta: float) -> void:
 
 		if collider is StaticBody3D:
 			new_obstacle = collider.get_parent() as Node3D
-
+	
+	if new_obstacle != null:
+		if not new_obstacle.is_in_group("Obstacles"):
+			return
+	
 	if new_obstacle != current_obstacle:
 		if current_obstacle != null:
 			restore_obstacle(current_obstacle)
@@ -43,6 +50,7 @@ func _physics_process(_delta: float) -> void:
 
 	if current_obstacle != null:
 		fade_obstacle(current_obstacle)
+	
 
 func _process(delta: float) -> void:
 	if target == null:
@@ -84,8 +92,6 @@ func fade_obstacle(obstacle: Node3D) -> void:
 				obstacle_opacity,
 				fade_duration
 			)
-
-			
 
 # This is a recursive function that finds the mesh 
 # inside a node

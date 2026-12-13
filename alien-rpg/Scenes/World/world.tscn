@@ -32,6 +32,8 @@ environment = SubResource("Environment_xu7jh")
 script = ExtResource("2_yp2ti")
 target = NodePath("../Player")
 follow_speed = 15.0
+obstacle_opacity = null
+fade_duration = null
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=315308159]
 transform = Transform3D(0.70710677, -0.40557984, 0.579228, -1.8626451e-09, 0.8191521, 0.5735765, -0.70710677, -0.4055798, 0.57922786, 10, 10, 9.999999)

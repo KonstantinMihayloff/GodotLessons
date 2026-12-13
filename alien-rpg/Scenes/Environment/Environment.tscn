@@ -29,18 +29,18 @@ surface_material_override/0 = SubResource("StandardMaterial3D_tr5us")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_tvqb4")
 
-[node name="Rocks" type="Node3D" parent="." unique_id=1068776651]
+[node name="Rocks" type="Node3D" parent="." unique_id=1068776651 groups=["Obstacles"]]
 
-[node name="stone_tallA_small" parent="Rocks" unique_id=206771243 instance=ExtResource("1_0ml0o")]
+[node name="stone_tallA_small" parent="Rocks" unique_id=206771243 groups=["Obstacles"] instance=ExtResource("1_0ml0o")]
 transform = Transform3D(0.9622884, 0, 0.27203137, 0, 1, 0, -0.27203137, 0, 0.9622884, -8.144693, -0.3239497, -5.416256)
 
-[node name="stone_tallB_huge" parent="Rocks" unique_id=1884249437 instance=ExtResource("2_jufhv")]
+[node name="stone_tallB_huge" parent="Rocks" unique_id=1884249437 groups=["Obstacles"] instance=ExtResource("2_jufhv")]
 transform = Transform3D(1.5769144, 0, 3.6760497, 0, 4, 0, -3.6760497, 0, 1.5769144, -8.28337, -0.1554774, -7.726438)
 
-[node name="stone_tallB3" parent="Rocks" unique_id=1747753830 instance=ExtResource("2_jufhv")]
+[node name="stone_tallB3" parent="Rocks" unique_id=1747753830 groups=["Obstacles"] instance=ExtResource("2_jufhv")]
 transform = Transform3D(-0.7353158, 0, 1.3074061, 0, 1.5, 0, -1.3074061, 0, -0.7353158, -6.2383685, -0.35845113, -7.0730515)
 
-[node name="stone_tallB2" parent="Rocks" unique_id=1785678670 instance=ExtResource("2_jufhv")]
+[node name="stone_tallB2" parent="Rocks" unique_id=1785678670 groups=["Obstacles"] instance=ExtResource("2_jufhv")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="Vegetation" type="Node3D" parent="." unique_id=1756282408]
