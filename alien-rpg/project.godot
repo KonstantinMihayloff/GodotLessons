@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="AlienRPG"
-run/main_scene="uid://djovy45iovcsa"
+run/main_scene="uid://dpeein0m0owxx"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://dfqoggcog014x"
 
 [display]
 
