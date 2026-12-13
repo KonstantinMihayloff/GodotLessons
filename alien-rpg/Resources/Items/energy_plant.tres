@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cvomlnfmobkao"]
+
+[ext_resource type="Script" uid="uid://crr821amo6xnt" path="res://Resources/Items/item_data.gd" id="1_p2nve"]
+
+[resource]
+script = ExtResource("1_p2nve")
+item_name = "Energy Plant"
+max_stack = 10
+value = 45
+metadata/_custom_type_script = "uid://crr821amo6xnt"

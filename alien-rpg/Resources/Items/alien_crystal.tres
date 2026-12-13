@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://byhttthwslo1x"]
+
+[ext_resource type="Script" uid="uid://crr821amo6xnt" path="res://Resources/Items/item_data.gd" id="1_f1pjj"]
+
+[resource]
+script = ExtResource("1_f1pjj")
+item_name = "Alien Crystal"
+max_stack = 20
+value = 150
+metadata/_custom_type_script = "uid://crr821amo6xnt"
