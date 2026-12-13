@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dow75yohyq5p3"]
 
 [ext_resource type="PackedScene" uid="uid://dt1rttb5p1xqd" path="res://Assets/Environment/Crystals/detail-crystal.glb" id="1_3uf4q"]
+[ext_resource type="Script" uid="uid://ckqacmcg4kawi" path="res://Scripts/Environment/detail_crystal_2.gd" id="2_b5cx7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7ons"]
 albedo_color = Color(0.2627451, 0.7882353, 0.8627451, 1)
@@ -10,7 +11,17 @@ emission_enabled = true
 emission = Color(0.2627451, 0.7882353, 0.8627451, 1)
 emission_energy_multiplier = 4.25
 
-[node name="detail-crystal2" unique_id=231674831 instance=ExtResource("1_3uf4q")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
+radius = 0.25
+
+[node name="detail-crystal2" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
+script = ExtResource("2_b5cx7")
 
 [node name="detail-crystal" parent="." index="0" unique_id=335014871]
 surface_material_override/0 = SubResource("StandardMaterial3D_t7ons")
+
+[node name="Crystal_StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1770793034 groups=["Interactable"]]
+
+[node name="Crystal_CollisionShape3D" type="CollisionShape3D" parent="Crystal_StaticBody3D" index="0" unique_id=1289803483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1932823, 0)
+shape = SubResource("SphereShape3D_xu7jh")

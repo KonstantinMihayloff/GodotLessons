@@ -57,3 +57,6 @@ transform = Transform3D(0.25590116, 0, -0.4295517, -0.20385678, 0.4401061, -0.12
 
 [node name="detail-crystal3" parent="Crystals" unique_id=1611418141 instance=ExtResource("3_63l3x")]
 transform = Transform3D(0.49074435, 0.32391444, 0.11937089, -0.18219955, 0.41925728, -0.38862145, -0.29321203, 0.28160745, 0.44127536, -7.411376, 0.35400808, -6.43719)
+
+[node name="detail-crystal4" parent="Crystals" unique_id=1578292847 instance=ExtResource("3_63l3x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.084794, -0.38515472, 4.926426)

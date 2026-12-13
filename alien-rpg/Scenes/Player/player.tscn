@@ -10,6 +10,9 @@ height = 1.8
 radius = 0.4
 height = 1.8
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
+radius = 2.0
+
 [node name="Player" type="CharacterBody3D" unique_id=1619650699]
 script = ExtResource("1_uvnfx")
 
@@ -23,3 +26,17 @@ transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=427248966]
 transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_a3d8c")
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1685130492]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1218008275 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_xu7jh")
+
+[node name="InteractionRay" type="RayCast3D" parent="." unique_id=766638119]
+target_position = Vector3(0, 0, 0.6)
+debug_shape_custom_color = Color(0.9529412, 0, 0, 1)
+debug_shape_thickness = 5
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

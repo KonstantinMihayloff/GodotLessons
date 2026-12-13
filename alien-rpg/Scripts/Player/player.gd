@@ -7,11 +7,17 @@ extends CharacterBody3D
 var computedSpeed = 0.0
 
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var interaction_ray: RayCast3D = $InteractionRay
+var current_interactable: Interactable = null
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("test_damage"):
 		health_component.take_damage(10)
 		print(health_component.current_health)
+
+	if event.is_action_pressed("interact"):
+		if current_interactable != null:
+			current_interactable.interact()
 		
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -30,9 +36,13 @@ func _physics_process(delta: float) -> void:
 		
 	# CAMERA AND MOVEMENT
 	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	# Get the input direction and handle the 
+	# movement/deceleration.
+	# As good practice, you should replace UI 
+	# actions with custom gameplay actions.
+	var input_dir := Input.get_vector(
+		"move_left", "move_right", 
+		"move_forward", "move_backward")
 	
 	# Get camera directions
 	var camera_right = camera.global_basis.x
@@ -54,8 +64,32 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, computedSpeed)
 		velocity.z = move_toward(velocity.z, 0, computedSpeed)
 		
-
 	move_and_slide()
+	
+	# RAY CAST INTERACTION
+	update_interactable()
+		
+func update_interactable() -> void:
+	var new_interactable: Interactable = null
+
+	if interaction_ray.is_colliding():
+		var collider = interaction_ray.get_collider()
+		var interactable: Node3D = null
+		if collider != null:
+			interactable = collider.get_parent()
+		else:
+			return
+
+		if interactable.is_in_group("Interactable"):
+			new_interactable = interactable
+
+	if new_interactable != current_interactable:
+		current_interactable = new_interactable
+
+		if current_interactable != null:
+			print("Objet sélectionné : ", current_interactable.name)
+		else:
+			print("Aucun objet sélectionné")
 
 func _on_interaction_zone_body_entered(body: Node3D) -> void:
 	print("Player has entered")
@@ -63,6 +97,13 @@ func _on_interaction_zone_body_entered(body: Node3D) -> void:
 func _on_interaction_zone_body_exited(body: Node3D) -> void:
 	print("Player has left")
 
-
 func _on_health_component_died() -> void:
 	print("Player is dead! Game Over!")
+	
+func _on_interaction_area_body_entered(body: Node3D) -> void:
+	if body.is_in_group("Interactable"):
+		print("Objet à proximité : ", body.name)
+		
+func _on_interaction_area_body_exited(body: Node3D) -> void:
+	if body.is_in_group("Interactable"):
+		print("Objet hors de portée : ", body.name)
