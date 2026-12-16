@@ -23,17 +23,64 @@ func add_item(item_data: ItemData, quantity: int) -> void:
 	if item_data == null or quantity <= 0:
 		return
 
+	if item_data.max_stack <= 0:
+		push_warning("max_stack doit être supérieur à zéro")
+		return
+
+	var remaining: int = quantity
+
+	# Étape 1 : remplir les piles existantes
 	for stack in inventory:
-		if stack.item_data == item_data:
-			if stack.can_add(quantity):
-				stack.add_quantity(quantity)
-				print(item_data.item_name, " : ", stack.quantity)
-				return
+		if stack.item_data != item_data:
+			continue
 
-	var new_stack := ItemStack.new()
-	new_stack.item_data = item_data
-	new_stack.quantity = quantity
+		var available: int = item_data.max_stack - stack.quantity
 
-	inventory.append(new_stack)
+		if available <= 0:
+			continue
 
-	print(item_data.item_name, " : ", new_stack.quantity)
+		var amount_to_add: int = mini(available, remaining)
+
+		if stack.add_quantity(amount_to_add):
+			remaining -= amount_to_add
+
+		if remaining == 0:
+			print("Ajout de ", quantity, " x ", item_data.item_name)
+			print_inventory()
+			return
+
+	# Étape 2 : créer de nouvelles piles pour le surplus
+	while remaining > 0:
+		var new_stack := ItemStack.new()
+		new_stack.item_data = item_data
+
+		var amount_to_add: int = mini(item_data.max_stack, remaining)
+		new_stack.quantity = amount_to_add
+
+		inventory.append(new_stack)
+
+		remaining -= amount_to_add
+
+	print("Ajout de ", quantity, " x ", item_data.item_name)
+	print_inventory()
+	
+func print_inventory() -> void:
+	print("========== INVENTAIRE ==========")
+
+	if inventory.is_empty():
+		print("Inventaire vide")
+		return
+
+	for i in range(inventory.size()):
+		var stack: ItemStack = inventory[i]
+
+		print(
+			"[", i, "] ",
+			stack.item_data.item_name,
+			" : ",
+			stack.quantity,
+			"/",
+			stack.item_data.max_stack
+		)
+
+	print("================================")
