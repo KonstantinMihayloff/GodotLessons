@@ -13,7 +13,7 @@ emission = Color(0.2627451, 0.7882353, 0.8627451, 1)
 emission_energy_multiplier = 4.25
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
-radius = 0.25
+radius = 0.722
 
 [node name="detail-crystal2" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
 script = ExtResource("2_b5cx7")

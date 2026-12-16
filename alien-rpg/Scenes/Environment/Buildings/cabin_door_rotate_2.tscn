@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://djgilv5l5ay2i"]
+
+[ext_resource type="PackedScene" uid="uid://c2xajawbwfqyk" path="res://Assets/Environment/Buildings/cabin-door-rotate.glb" id="1_wxg4y"]
+[ext_resource type="Script" uid="uid://bxtvfxyrdlev8" path="res://Scripts/Environment/door.gd" id="2_fraqv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uo36n"]
+size = Vector3(1, 1, 0.4387207)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gbm2"]
+size = Vector3(1, 1, 0.439)
+
+[node name="cabin-door-rotate2" unique_id=32446546 groups=["Interactable", "door_collision"] instance=ExtResource("1_wxg4y")]
+script = ExtResource("2_fraqv")
+
+[node name="door" parent="cabin-door-rotate" parent_id_path=PackedInt32Array(1778920968) index="0" unique_id=696004172]
+transform = Transform3D(1, 0, -3.8754095e-16, 0, 1, 0, 3.8754095e-16, 0, 1, -0.25, -2.8876458e-14, 0.575)
+
+[node name="PhysicalBody" type="StaticBody3D" parent="." index="2" unique_id=172959002]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicalBody" index="0" unique_id=704044997 groups=["door_collision"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+shape = SubResource("BoxShape3D_uo36n")
+
+[node name="Area3D" type="Area3D" parent="." index="3" unique_id=1463316965]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1488184740 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+shape = SubResource("BoxShape3D_0gbm2")

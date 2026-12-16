@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b32qlio8wkq72" path="res://Scenes/Environment/Rocks/stone_tall_b_2.tscn" id="2_jufhv"]
 [ext_resource type="PackedScene" uid="uid://dow75yohyq5p3" path="res://Scenes/Environment/Crystals/detail_crystal_2.tscn" id="3_63l3x"]
 [ext_resource type="PackedScene" uid="uid://d4f1rirl7eh5f" path="res://Scenes/Environment/Vegetation/tree_palm_2.tscn" id="3_t7ons"]
+[ext_resource type="PackedScene" uid="uid://djgilv5l5ay2i" path="res://Scenes/Environment/Buildings/cabin_door_rotate_2.tscn" id="5_aj7n3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xu7jh"]
 size = Vector2(20, 20)
@@ -63,3 +64,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.084794, -0.38515472, 4.926
 
 [node name="detail-crystal5" parent="Crystals" unique_id=1176251452 instance=ExtResource("3_63l3x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4794486, -0.39014995, 3.2947645)
+
+[node name="Buildings" type="Node3D" parent="." unique_id=373527575]
+
+[node name="cabin-door-rotate2" parent="Buildings" unique_id=32446546 instance=ExtResource("5_aj7n3")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -5.2233324, -0.13383043, -1.8240898)
