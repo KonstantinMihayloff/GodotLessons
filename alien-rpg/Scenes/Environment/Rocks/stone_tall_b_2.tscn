@@ -15,7 +15,7 @@ height = 1.1889648
 
 [node name="stone_tallB2" unique_id=1884249437 instance=ExtResource("1_meqgp")]
 
-[node name="stone_tallB" parent="." index="0" unique_id=1956158807]
+[node name="stone_tallB" parent="." index="0" unique_id=1836528068]
 material_override = SubResource("ORMMaterial3D_t7ons")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=977246897]

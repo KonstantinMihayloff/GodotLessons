@@ -19,7 +19,7 @@ radius = 0.25
 script = ExtResource("2_b5cx7")
 item_data = ExtResource("3_0gbm2")
 
-[node name="detail-crystal" parent="." index="0" unique_id=335014871]
+[node name="detail-crystal" parent="." index="0" unique_id=1929602072]
 surface_material_override/0 = SubResource("StandardMaterial3D_t7ons")
 
 [node name="Crystal_StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1770793034 groups=["Interactable"]]

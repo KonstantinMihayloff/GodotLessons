@@ -10,6 +10,6 @@ albedo_color = Color(0.33333334, 0.72156864, 0.6627451, 1)
 
 [node name="tree_palm2" unique_id=1865599964 instance=ExtResource("1_uyfrm")]
 
-[node name="tree_palm" parent="." index="0" unique_id=661495861]
+[node name="tree_palm" parent="." index="0" unique_id=1889924892]
 surface_material_override/0 = SubResource("StandardMaterial3D_wpkcr")
 surface_material_override/1 = SubResource("StandardMaterial3D_uo36n")
