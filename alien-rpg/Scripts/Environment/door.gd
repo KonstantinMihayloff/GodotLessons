@@ -10,10 +10,8 @@ func interact() -> bool:
 		
 	if is_open:
 		animation_player.play("close")
-		set_door_collision(true)
 	else:
 		animation_player.play("open")
-		set_door_collision(false)
 		
 	is_open = not is_open
 
@@ -34,10 +32,16 @@ func set_door_collision(enabled: bool) -> void:
 		if collision.is_in_group("door_collision"):
 		# Modifier leur propriété disabled
 			collision.disabled = not enabled
+			
+func _on_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "open":
+		set_door_collision(false)
+	elif anim_name == "close":
+		set_door_collision(true)
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	animation_player.animation_finished.connect(_on_animation_finished)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
