@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bbjwtr1wqwrua"]
+
+[ext_resource type="Script" uid="uid://0sgshmbudp23" path="res://Scripts/UI/inventory.gd" id="1_s6m5x"]
+
+[node name="Inventory" type="Control" unique_id=943289391]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_s6m5x")
+
+[node name="Background" type="ColorRect" parent="." unique_id=590159208]
+custom_minimum_size = Vector2(450, 360)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.26440224, 0.11091727, 1.5966519, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="." unique_id=859689037]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="ItemGrid" type="GridContainer" parent="MainContainer" unique_id=1585756241]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="ItemDetails" type="PanelContainer" parent="MainContainer" unique_id=667572177]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="." unique_id=957866941]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 454.0
+offset_right = 534.0
+offset_bottom = 80.0

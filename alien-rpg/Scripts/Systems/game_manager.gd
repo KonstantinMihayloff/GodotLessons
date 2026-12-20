@@ -1,6 +1,8 @@
 
 extends Node
 
+signal inventory_changed
+
 var player_credits: int = 0
 var current_level: String = ""
 var inventory: Array[ItemStack] = []
@@ -46,6 +48,7 @@ func add_item(item_data: ItemData, quantity: int) -> void:
 
 		if remaining == 0:
 			print("Ajout de ", quantity, " x ", item_data.item_name)
+			inventory_changed.emit()
 			print_inventory()
 			return
 
@@ -62,6 +65,7 @@ func add_item(item_data: ItemData, quantity: int) -> void:
 		remaining -= amount_to_add
 
 	print("Ajout de ", quantity, " x ", item_data.item_name)
+	inventory_changed.emit()
 	print_inventory()
 	
 func print_inventory() -> void:

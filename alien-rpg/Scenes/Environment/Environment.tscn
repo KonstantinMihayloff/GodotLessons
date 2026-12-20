@@ -42,7 +42,7 @@ transform = Transform3D(1.5769144, 0, 3.6760497, 0, 4, 0, -3.6760497, 0, 1.57691
 transform = Transform3D(-0.7353158, 0, 1.3074061, 0, 1.5, 0, -1.3074061, 0, -0.7353158, -6.2383685, -0.35845113, -7.0730515)
 
 [node name="stone_tallB2" parent="Rocks" unique_id=1785678670 groups=["Obstacles"] instance=ExtResource("2_jufhv")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 4.8390083, 0, 4.4954357)
 
 [node name="Vegetation" type="Node3D" parent="." unique_id=1756282408]
 
