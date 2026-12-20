@@ -1,5 +1,11 @@
 extends Control
 
+@onready var item_icon: TextureRect = $ItemDetails/DetailsContainer/ItemIcon
+@onready var item_name: Label = $ItemDetails/DetailsContainer/ItemName
+@onready var item_description: Label = $ItemDetails/DetailsContainer/ItemDescription
+@onready var item_quantity: Label = $ItemDetails/DetailsContainer/ItemQuantity
+@onready var item_value: Label = $ItemDetails/DetailsContainer/ItemValue
+
 const INVENTORY_SLOT = preload("res://scenes/UI/inventory_slot.tscn")
 
 # Called when the node enters the scene tree for the first time.
@@ -24,8 +30,17 @@ func refresh_inventory() -> void:
 			slot.set_item_stack(null)
 			
 func _on_slot_selected(slot: InventorySlot) -> void:
-	if slot.item_stack != null:
-		print(slot.item_stack.item_data.item_name)
+	if slot.item_stack == null:
+		return
+	
+	var item_stack: ItemStack = slot.item_stack
+	var item_data: ItemData = item_stack.item_data
+
+	item_icon.texture = item_data.icon
+	item_name.text = item_data.item_name
+	item_description.text = item_data.description
+	item_quantity.text = "Quantité : " + str(item_stack.quantity)
+	item_value.text = "Valeur : " + str(item_data.value) + " crédits"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

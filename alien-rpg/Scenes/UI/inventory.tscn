@@ -15,15 +15,19 @@ script = ExtResource("1_s6m5x")
 [node name="Background" type="ColorRect" parent="." unique_id=590159208]
 custom_minimum_size = Vector2(450, 360)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 455.0
+offset_bottom = 365.0
 mouse_filter = 2
 color = Color(0.26440224, 0.11091727, 1.5966519, 1)
 
 [node name="MainContainer" type="HBoxContainer" parent="." unique_id=859689037]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
 mouse_filter = 2
 
 [node name="ItemGrid" type="GridContainer" parent="MainContainer" unique_id=1585756241]
@@ -33,13 +37,38 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 5
 
-[node name="ItemDetails" type="PanelContainer" parent="MainContainer" unique_id=667572177]
-layout_mode = 2
+[node name="ItemDetails" type="PanelContainer" parent="." unique_id=667572177]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 5.0
+offset_right = 610.0
+offset_bottom = 209.0
 mouse_filter = 2
 
-[node name="CloseButton" type="Button" parent="." unique_id=957866941]
-custom_minimum_size = Vector2(80, 80)
-layout_mode = 0
-offset_left = 454.0
-offset_right = 534.0
-offset_bottom = 80.0
+[node name="DetailsContainer" type="VBoxContainer" parent="ItemDetails" unique_id=1154452437]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="ItemDetails/DetailsContainer" unique_id=1882807396]
+custom_minimum_size = Vector2(150, 96)
+layout_mode = 2
+expand_mode = 5
+
+[node name="ItemName" type="Label" parent="ItemDetails/DetailsContainer" unique_id=1457642068]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Nom de l'objet"
+
+[node name="ItemDescription" type="Label" parent="ItemDetails/DetailsContainer" unique_id=198844762]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text_overrun_behavior = 2
+
+[node name="ItemQuantity" type="Label" parent="ItemDetails/DetailsContainer" unique_id=2066361201]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Quantity : 0"
+
+[node name="ItemValue" type="Label" parent="ItemDetails/DetailsContainer" unique_id=1759707545]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Value : 0"
