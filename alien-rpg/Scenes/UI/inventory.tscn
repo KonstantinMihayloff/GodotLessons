@@ -79,8 +79,3 @@ text = " Value : 0"
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 text = "Destroy"
-
-[node name="DropButton" type="Button" parent="ItemDetails/DetailsContainer" unique_id=2090431329]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-text = "Drop"

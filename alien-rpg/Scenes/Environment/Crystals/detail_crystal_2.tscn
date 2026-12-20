@@ -15,7 +15,7 @@ emission_energy_multiplier = 4.25
 [sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
 radius = 0.722
 
-[node name="detail-crystal2" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
+[node name="detail-crystal2_wpu" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
 script = ExtResource("2_b5cx7")
 item_data = ExtResource("3_0gbm2")
 
