@@ -13,7 +13,7 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
 radius = 2.0
 
-[node name="Player" type="CharacterBody3D" unique_id=1619650699]
+[node name="Player" type="CharacterBody3D" unique_id=1619650699 groups=["player"]]
 script = ExtResource("1_uvnfx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1598502709]

@@ -88,3 +88,22 @@ func print_inventory() -> void:
 		)
 
 	print("================================")
+
+func remove_item(item_data: ItemData, amount: int = 1) -> bool:
+	if amount <= 0:
+		return false
+
+	for stack in inventory:
+		if stack.item_data == item_data:
+			if stack.quantity < amount:
+				return false
+
+			stack.quantity -= amount
+
+			if stack.quantity <= 0:
+				inventory.erase(stack)
+
+			inventory_changed.emit()
+			return true
+
+	return false

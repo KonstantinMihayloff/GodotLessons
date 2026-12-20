@@ -7,6 +7,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 45.0
+offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -56,7 +58,7 @@ expand_mode = 5
 [node name="ItemName" type="Label" parent="ItemDetails/DetailsContainer" unique_id=1457642068]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "Nom de l'objet"
+text = " Nom de l'objet"
 
 [node name="ItemDescription" type="Label" parent="ItemDetails/DetailsContainer" unique_id=198844762]
 custom_minimum_size = Vector2(150, 0)
@@ -66,9 +68,19 @@ text_overrun_behavior = 2
 [node name="ItemQuantity" type="Label" parent="ItemDetails/DetailsContainer" unique_id=2066361201]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "Quantity : 0"
+text = " Quantity : 0"
 
 [node name="ItemValue" type="Label" parent="ItemDetails/DetailsContainer" unique_id=1759707545]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "Value : 0"
+text = " Value : 0"
+
+[node name="RemoveButton" type="Button" parent="ItemDetails/DetailsContainer" unique_id=1330603766]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "Destroy"
+
+[node name="DropButton" type="Button" parent="ItemDetails/DetailsContainer" unique_id=2090431329]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "Drop"

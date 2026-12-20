@@ -33,6 +33,7 @@ project/assembly_name="AlienRPG"
 Obstacles="Obstacles to be transparent"
 Interactable="Interactable objects with player"
 door_collision=""
+player=""
 
 [input]
 
