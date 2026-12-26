@@ -12,8 +12,8 @@ emission_enabled = true
 emission = Color(0.2627451, 0.7882353, 0.8627451, 1)
 emission_energy_multiplier = 4.25
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_xu7jh"]
-radius = 0.722
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0gbm2"]
+height = 0.95703125
 
 [node name="detail-crystal2_wpu" unique_id=231674831 groups=["Interactable"] instance=ExtResource("1_3uf4q")]
 script = ExtResource("2_b5cx7")
@@ -22,8 +22,10 @@ item_data = ExtResource("3_0gbm2")
 [node name="detail-crystal" parent="." index="0" unique_id=1929602072]
 surface_material_override/0 = SubResource("StandardMaterial3D_t7ons")
 
-[node name="Crystal_StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1770793034 groups=["Interactable"]]
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=769929008]
+collision_layer = 2
+collision_mask = 2
 
-[node name="Crystal_CollisionShape3D" type="CollisionShape3D" parent="Crystal_StaticBody3D" index="0" unique_id=1289803483]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1932823, 0)
-shape = SubResource("SphereShape3D_xu7jh")
+[node name="Crystal_CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1289803483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1883995, 0)
+shape = SubResource("CylinderShape3D_0gbm2")

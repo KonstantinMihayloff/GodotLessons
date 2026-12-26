@@ -51,7 +51,6 @@ func manageObstacles():
 	if current_obstacle != null:
 		fade_obstacle(current_obstacle)
 	
-
 func _process(delta: float) -> void:
 	if target == null:
 		return
