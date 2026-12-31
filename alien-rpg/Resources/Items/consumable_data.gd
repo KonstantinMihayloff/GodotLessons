@@ -1,13 +1,19 @@
 extends ItemData
 class_name ConsumableData
 
-@export var health_restore: int = 0
+@export var effects: Array[ItemEffect] = []
 
-func use() -> bool:
-	if health_restore <= 0:
+func use(target: Node) -> bool:
+	if effects.is_empty():
 		return false
 
-	print("Objet consommé : ", item_name)
-	print("Santé restaurée : ", health_restore)
+	var success := false
 
-	return true
+	for effect in effects:
+		if effect == null:
+			continue
+
+		if effect.apply(target):
+			success = true
+
+	return success

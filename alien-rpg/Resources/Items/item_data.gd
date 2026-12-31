@@ -15,5 +15,5 @@ enum ItemType {
 @export var value: int = 0
 @export var item_type: ItemType = ItemType.RESOURCE
 
-func use() -> bool:
+func use(target: Node) -> bool:
 	return false
