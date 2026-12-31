@@ -11,4 +11,5 @@ description = "Un champignon aux propriétés inconnus."
 icon = ExtResource("1_v2x68")
 max_stack = 10
 value = 5
+item_type = 1
 metadata/_custom_type_script = "uid://lnfrpyjnofeb"
