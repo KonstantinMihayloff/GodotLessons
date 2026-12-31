@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cq3m4odmoayfm"]
+
+[ext_resource type="PackedScene" uid="uid://eoe1vruc17lr" path="res://Assets/Terrain/Ships/bomber/bomber.fbx" id="1_uuvji"]
+[ext_resource type="Texture2D" uid="uid://vdopvq2ka4ro" path="res://Assets/Terrain/Ships/bomber/bomber_Albedo_blue.tga" id="2_eieev"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l1okq"]
+albedo_texture = ExtResource("2_eieev")
+
+[node name="bomber" unique_id=1235620185 instance=ExtResource("1_uuvji")]
+
+[node name="Cube_009" parent="." index="0" unique_id=239506736]
+material_override = SubResource("StandardMaterial3D_l1okq")

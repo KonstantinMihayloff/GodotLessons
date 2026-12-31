@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://crxmi6gcbcd7b"]
+
+[node name="Node3D" type="Node3D" unique_id=1222671640]
+
+[node name="TerraBrush" type="TerraBrush" parent="." unique_id=459352029]
+physics_interpolation_mode = 2
+metadata/_edit_lock_ = true

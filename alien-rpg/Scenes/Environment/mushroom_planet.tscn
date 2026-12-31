@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://btr1ir8uocbf6"]
+
+[ext_resource type="PackedScene" uid="uid://dsrhji5axtprs" path="res://Assets/Terrain/Quaternus/CommonTree_1.gltf" id="1_1y5be"]
+[ext_resource type="Texture2D" uid="uid://cyp2iestdtveb" path="res://Assets/Terrain/MushroomPlanet/Ground/Rock063_2K-JPG_Color.jpg" id="1_f3k7h"]
+[ext_resource type="Texture2D" uid="uid://dvu6jn12wqytp" path="res://Assets/Terrain/MushroomPlanet/Ground/Rock063_2K-JPG_NormalGL.jpg" id="2_f3k7h"]
+[ext_resource type="PackedScene" uid="uid://cq3m4odmoayfm" path="res://Scenes/Environment/Ships/bomber.tscn" id="4_cliij"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_8ge7t"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cliij"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_jmygx"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_cliij")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_cliij"]
+name = "CommonTree_1"
+id = 1
+scene_file = ExtResource("1_1y5be")
+density = 0.06974417
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_a8n1b"]
+name = "Ground"
+albedo_color = Color(0.26350173, 0.5494937, 0.9168396, 1)
+albedo_texture = ExtResource("1_f3k7h")
+normal_texture = ExtResource("2_f3k7h")
+ao_light_affect = 0.899
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_f3k7h"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_jmygx"), SubResource("Terrain3DMeshAsset_cliij")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_a8n1b")])
+
+[node name="MushroomPlanet" type="Node3D" unique_id=851828087]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1568444566]
+data_directory = "res://Scenes/Environment/MushroomPlanet"
+material = SubResource("Terrain3DMaterial_8ge7t")
+assets = SubResource("Terrain3DAssets_f3k7h")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="bomber" parent="." unique_id=1235620185 instance=ExtResource("4_cliij")]
+transform = Transform3D(0.80061483, 0.035736293, -0.5981124, -0.18613404, 0.9636662, -0.19157578, 0.56953466, 0.2647075, 0.7781774, 46.757095, 1.9089565, -50.288612)

@@ -9,4 +9,5 @@ item_name = "Alien Crystal"
 icon = ExtResource("1_moueg")
 max_stack = 20
 value = 150
+item_type = 1
 metadata/_custom_type_script = "uid://crr821amo6xnt"

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b32qlio8wkq72" path="res://Scenes/Environment/Rocks/stone_tall_b_2.tscn" id="2_jufhv"]
 [ext_resource type="PackedScene" uid="uid://dow75yohyq5p3" path="res://Scenes/Environment/Crystals/detail_crystal_2.tscn" id="3_63l3x"]
 [ext_resource type="PackedScene" uid="uid://d4f1rirl7eh5f" path="res://Scenes/Environment/Vegetation/tree_palm_2.tscn" id="3_t7ons"]
+[ext_resource type="PackedScene" uid="uid://bprf3a8uaos0w" path="res://Scenes/Environment/Vegetation/mushroom_blue_group.tscn" id="4_uo36n"]
+[ext_resource type="PackedScene" uid="uid://cuav53trb74bt" path="res://Scenes/Environment/Vegetation/mushroom_blue_group_interactable.tscn" id="5_401pm"]
 [ext_resource type="PackedScene" uid="uid://djgilv5l5ay2i" path="res://Scenes/Environment/Buildings/cabin_door_rotate_2.tscn" id="5_aj7n3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xu7jh"]
@@ -20,7 +22,7 @@ size = Vector3(20, 0.2, 20)
 [node name="Ground" type="Node3D" parent="." unique_id=773011154]
 
 [node name="Visual" type="MeshInstance3D" parent="Ground" unique_id=1363277955]
-transform = Transform3D(0.9989248, 0, 0, 0, 0.9989248, 0, 0, 0, 0.9989248, -0.2048378, -0.38199544, 0.09567046)
+transform = Transform3D(0.9989248, 0, 0, 0, 0.9989248, 0, 0, 0, 0.9989248, -0.22941017, -0.37452078, 0.08588314)
 mesh = SubResource("PlaneMesh_xu7jh")
 surface_material_override/0 = SubResource("StandardMaterial3D_tr5us")
 
@@ -46,8 +48,14 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 4.8390083, 0, 4.4954357)
 
 [node name="Vegetation" type="Node3D" parent="." unique_id=1756282408]
 
+[node name="mushroom_blueGroup" parent="Vegetation" unique_id=1791188250 instance=ExtResource("4_uo36n")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -2.7726572, -0.21237028, -6.78777)
+
 [node name="tree_palm2" parent="Vegetation" unique_id=1865599964 instance=ExtResource("3_t7ons")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9785166, -0.39886284, -6.425257)
+
+[node name="mushroom_blueGroup_interactable" parent="Vegetation" unique_id=1545159799 instance=ExtResource("5_401pm")]
+transform = Transform3D(0.9984194, 0, 0.056202203, 0, 1, 0, -0.056202203, 0, 0.9984194, -3.466857, -0.35568237, -5.5841265)
 
 [node name="Structures" type="Node3D" parent="." unique_id=384834076]
 
