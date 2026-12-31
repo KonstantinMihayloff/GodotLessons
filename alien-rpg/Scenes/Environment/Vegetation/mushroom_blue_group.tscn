@@ -67,16 +67,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0k33j")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pvyp3"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_3q4ht"]
+radius = 0.17199032
 
 [node name="mushroom_blueGroup" unique_id=1791188250 groups=["Obstacles"] instance=ExtResource("1_3q4ht")]
 
 [node name="mushroom_redGroup" parent="." index="0" unique_id=202994775]
 mesh = SubResource("ArrayMesh_tbe8k")
 
-[node name="Area3D" type="Area3D" parent="." index="1" unique_id=1188952105]
-collision_layer = 2
-collision_mask = 2
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1676691513]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=612547999]
-shape = SubResource("BoxShape3D_pvyp3")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=612547999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002708435, 0.07249451, 0.011230469)
+shape = SubResource("SphereShape3D_3q4ht")

@@ -1,7 +1,17 @@
 [gd_scene format=4 uid="uid://cuav53trb74bt"]
 
 [ext_resource type="PackedScene" uid="uid://bn64tcml51oxp" path="res://Assets/Environment/Nature/mushroom_redGroup.glb" id="1_pvyp3"]
-[ext_resource type="Script" uid="uid://l5l8hrmqp5j7" path="res://Scripts/Environment/mushroom.gd" id="2_l1wqb"]
+[ext_resource type="Script" uid="uid://cihfkjk5w4rw1" path="res://Scripts/Environment/mushroom.gd" id="2_l1wqb"]
+[ext_resource type="Texture2D" uid="uid://bkiemtpha7ps2" path="res://Assets/UI/Icons/mushrooms_blue.png" id="3_ncmwn"]
+[ext_resource type="Script" uid="uid://crr821amo6xnt" path="res://Resources/Items/item_data.gd" id="4_ol05x"]
+
+[sub_resource type="Resource" id="Resource_401pm"]
+script = ExtResource("4_ol05x")
+item_name = "Mushroom"
+icon = ExtResource("3_ncmwn")
+max_stack = 3
+value = 3
+metadata/_custom_type_script = "uid://crr821amo6xnt"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agjmo"]
 resource_name = "_defaultMat"
@@ -72,6 +82,7 @@ shadow_mesh = SubResource("ArrayMesh_0k33j")
 
 [node name="mushroom_blueGroup_interactable" unique_id=1791188250 groups=["Interactable"] instance=ExtResource("1_pvyp3")]
 script = ExtResource("2_l1wqb")
+item_data = SubResource("Resource_401pm")
 
 [node name="mushroom_redGroup" parent="." index="0" unique_id=202994775]
 mesh = SubResource("ArrayMesh_tbe8k")

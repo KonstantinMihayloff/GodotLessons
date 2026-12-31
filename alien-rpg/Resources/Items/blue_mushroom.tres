@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3 uid="uid://b013g55e6k52s"]
+
+[ext_resource type="Texture2D" uid="uid://bkiemtpha7ps2" path="res://Assets/UI/Icons/mushrooms_blue.png" id="1_v2x68"]
+[ext_resource type="Script" uid="uid://lnfrpyjnofeb" path="res://Resources/Items/consumable_data.gd" id="1_xq7xc"]
+
+[resource]
+script = ExtResource("1_xq7xc")
+health_restore = 25
+item_name = "Blue Mushroom"
+description = "Un champignon aux propriétés inconnus."
+icon = ExtResource("1_v2x68")
+max_stack = 10
+value = 5
+metadata/_custom_type_script = "uid://lnfrpyjnofeb"

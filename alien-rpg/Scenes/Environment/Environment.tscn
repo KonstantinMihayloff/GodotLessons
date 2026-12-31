@@ -52,11 +52,10 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 4.8390083, 0, 4.4954357)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9785166, -0.39886284, -6.425257)
 
 [node name="mushroom_blueGroup" parent="Vegetation" unique_id=1791188250 instance=ExtResource("4_401pm")]
-transform = Transform3D(2.672052, 0, -5.372164, 0, 6, 0, 5.372164, 0, 2.672052, -2.233891, -0.11400969, -7.2467914)
+transform = Transform3D(5.344104, 0, -10.744328, 0, 12, 0, 10.744328, 0, 5.344104, 2.7339835, 0.24437873, -6.0447507)
 
 [node name="mushroom_blueGroup_interactable" parent="Vegetation" unique_id=1419165006 instance=ExtResource("5_wpkcr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1709204, -0.3839972, -4.961658)
-script = null
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -2.1709204, -0.3839972, -4.961658)
 
 [node name="Structures" type="Node3D" parent="." unique_id=384834076]
 
